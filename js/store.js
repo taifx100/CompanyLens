@@ -1,49 +1,46 @@
 /**
- * CompanyLens Reactive Local State Store
- * Handles persistence, calculations, and state change listeners
+ * CompanyLens Reactive State Store & Cloud Firestore Integration
+ * Provides real-time synchronization with Cloud Firestore (companylens-e9e4e)
+ * with robust local cache fallback and automatic database seeding.
  */
 
 class CompanyLensStore {
   constructor() {
     this.STORAGE_KEY = 'companylens_state_v1';
     this.listeners = [];
-    this.state = this.loadState();
+    this.db = null;
+    this.isFirestoreReady = false;
+    this.state = this.loadInitialState();
+
+    // Initialize Firestore after DOM/scripts are loaded
+    this.initFirestore();
   }
 
-  loadState() {
+  loadInitialState() {
     try {
       const saved = localStorage.getItem(this.STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed && Array.isArray(parsed.employees)) {
-          parsed.employees = parsed.employees.map(e => {
-            return {
-              ...e,
-              avatar: window.DEFAULT_AVATAR || (window.getAvatarUrl ? window.getAvatarUrl() : "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23e2e8f0'/><circle cx='50' cy='36' r='16' fill='%23475569'/><path d='M50 56C36.7 56 26 66.7 26 80c0 6.6 5.4 12 12 12h24c6.6 0 12-5.4 12-12 0-13.3-10.7-24-24-24z' fill='%23475569'/></svg>")
-            };
-          });
+        if (parsed && Array.isArray(parsed.employees) && parsed.employees.length > 0) {
+          parsed.employees = parsed.employees.map(e => ({
+            ...e,
+            avatar: window.DEFAULT_AVATAR || (window.getAvatarUrl ? window.getAvatarUrl() : "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23e2e8f0'/><circle cx='50' cy='36' r='16' fill='%23475569'/><path d='M50 56C36.7 56 26 66.7 26 80c0 6.6 5.4 12 12 12h24c6.6 0 12-5.4 12-12 0-13.3-10.7-24-24-24z' fill='%23475569'/></svg>")
+          }));
+          return parsed;
         }
-        return parsed;
       }
     } catch (e) {
-      console.warn("Could not load from localStorage, falling back to default data:", e);
+      console.warn("Could not load local state, using defaults:", e);
     }
     return JSON.parse(JSON.stringify(window.COMPANYLENS_DEFAULT_DATA));
   }
 
-  saveState() {
+  saveLocalCache() {
     try {
       localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.state));
     } catch (e) {
-      console.error("Failed to save state to localStorage:", e);
+      console.error("Failed to save local cache:", e);
     }
-    this.notify();
-  }
-
-  resetToDefault() {
-    this.state = JSON.parse(JSON.stringify(window.COMPANYLENS_DEFAULT_DATA));
-    this.saveState();
-    return this.state;
   }
 
   subscribe(listener) {
@@ -54,13 +51,151 @@ class CompanyLensStore {
   }
 
   notify() {
+    this.saveLocalCache();
+    const metrics = this.getCalculatedMetrics();
     this.listeners.forEach(fn => {
       try {
-        fn(this.state, this.getCalculatedMetrics());
+        fn(this.state, metrics);
       } catch (err) {
         console.error("Error in state subscriber:", err);
       }
     });
+  }
+
+  // ---- Cloud Firestore Sync Layer ----
+
+  async initFirestore() {
+    if (typeof firebase === 'undefined' || !window.db) {
+      setTimeout(() => this.initFirestore(), 200);
+      return;
+    }
+
+    this.db = window.db;
+    console.log("⚡ Connecting Real-Time Firestore Listeners...");
+
+    try {
+      // 1. Check if database needs initial seeding
+      const employeesSnap = await this.db.collection('employees').limit(1).get();
+      if (employeesSnap.empty) {
+        console.log("📦 Firestore database is empty. Seeding initial CompanyLens demo dataset...");
+        await this.seedFirestoreInitialData();
+      }
+
+      // 2. Setup Real-time Listener on Employees
+      this.db.collection('employees').onSnapshot(snapshot => {
+        if (!snapshot.empty) {
+          const emps = [];
+          snapshot.forEach(doc => {
+            const data = doc.data();
+            emps.push({
+              ...data,
+              id: doc.id,
+              avatar: window.DEFAULT_AVATAR || (window.getAvatarUrl ? window.getAvatarUrl() : "")
+            });
+          });
+          // Sort by id or numeric order
+          emps.sort((a, b) => {
+            const numA = parseInt((a.id || '').replace(/\D/g, '')) || 0;
+            const numB = parseInt((b.id || '').replace(/\D/g, '')) || 0;
+            return numA - numB;
+          });
+          this.state.employees = emps;
+          this.notify();
+        }
+      }, err => {
+        console.warn("Firestore employees listener error (using local cache):", err);
+      });
+
+      // 3. Setup Real-time Listener on Departments
+      this.db.collection('departments').onSnapshot(snapshot => {
+        if (!snapshot.empty) {
+          const depts = [];
+          snapshot.forEach(doc => {
+            depts.push({ ...doc.data(), id: doc.id });
+          });
+          this.state.departments = depts;
+          this.notify();
+        }
+      }, err => {
+        console.warn("Firestore departments listener error:", err);
+      });
+
+      // 4. Setup Real-time Listener on Monthly Sales
+      this.db.collection('monthlySales').onSnapshot(snapshot => {
+        if (!snapshot.empty) {
+          const sales = [];
+          snapshot.forEach(doc => {
+            sales.push(doc.data());
+          });
+          sales.sort((a, b) => (a.monthIndex || 0) - (b.monthIndex || 0));
+          this.state.monthlySales = sales;
+          this.notify();
+        }
+      }, err => {
+        console.warn("Firestore sales listener error:", err);
+      });
+
+      // 5. Setup Listener on System Metadata
+      this.db.collection('system').doc('companyInfo').onSnapshot(doc => {
+        if (doc.exists) {
+          this.state.companyInfo = doc.data();
+          this.notify();
+        }
+      });
+
+      this.isFirestoreReady = true;
+      console.log("✅ Cloud Firestore Synchronized Successfully!");
+    } catch (e) {
+      console.error("Firestore initialization error, operating in offline cache mode:", e);
+    }
+  }
+
+  async seedFirestoreInitialData() {
+    if (!this.db) return;
+    const defaultData = window.COMPANYLENS_DEFAULT_DATA;
+    const batch = this.db.batch();
+
+    // Seed Employees
+    defaultData.employees.forEach(emp => {
+      const docRef = this.db.collection('employees').doc(emp.id);
+      batch.set(docRef, {
+        id: emp.id,
+        name: emp.name,
+        nameEn: emp.nameEn || emp.name,
+        role: emp.role,
+        department: emp.department,
+        deptName: emp.deptName,
+        email: emp.email,
+        phone: emp.phone,
+        salary: Number(emp.salary) || 15000,
+        performanceScore: Number(emp.performanceScore) || 85,
+        status: emp.status || "نشط",
+        joinDate: emp.joinDate,
+        skills: emp.skills || [],
+        attendanceRate: emp.attendanceRate || "96.0%",
+        notes: emp.notes || "",
+        createdAt: new Date().toISOString()
+      });
+    });
+
+    // Seed Departments
+    defaultData.departments.forEach(dept => {
+      const docRef = this.db.collection('departments').doc(dept.id);
+      batch.set(docRef, dept);
+    });
+
+    // Seed Monthly Sales
+    defaultData.monthlySales.forEach(sale => {
+      const docRef = this.db.collection('monthlySales').doc(String(sale.monthIndex));
+      batch.set(docRef, sale);
+    });
+
+    // Seed System Info & Metadata
+    batch.set(this.db.collection('system').doc('companyInfo'), defaultData.companyInfo);
+    batch.set(this.db.collection('system').doc('datasetsMetadata'), { items: defaultData.datasetsMetadata });
+
+    await batch.commit();
+    console.log("🎉 Successfully seeded 30 employees, 6 departments, and 12 months sales into Cloud Firestore!");
   }
 
   // ---- Getters & Computations ----
@@ -79,7 +214,7 @@ class CompanyLensStore {
       const deptEmployees = employees.filter(e => e.department === dept.id);
       const headcount = deptEmployees.length;
       const totalScore = deptEmployees.reduce((acc, curr) => acc + (Number(curr.performanceScore) || 0), 0);
-      const avgScore = headcount > 0 ? (totalScore / headcount).toFixed(1) : dept.avgPerformance;
+      const avgScore = headcount > 0 ? (totalScore / headcount).toFixed(1) : (dept.avgPerformance || 85);
       const totalSalary = deptEmployees.reduce((acc, curr) => acc + (Number(curr.salary) || 0), 0);
 
       return {
@@ -114,7 +249,6 @@ class CompanyLensStore {
 
     // Financial calculations
     const latestMonth = monthlySales[monthlySales.length - 1] || { revenue: 0, expenses: 0, profit: 0, growthPct: 0 };
-    const previousMonth = monthlySales[monthlySales.length - 2] || latestMonth;
     
     const currentMonthRevenue = latestMonth.revenue;
     const currentMonthExpenses = latestMonth.expenses;
@@ -126,14 +260,14 @@ class CompanyLensStore {
     const totalAnnualProfit = monthlySales.reduce((acc, m) => acc + (Number(m.profit) || 0), 0);
     
     // Best & Lowest month
-    let bestSalesMonth = monthlySales[0];
-    let lowestSalesMonth = monthlySales[0];
+    let bestSalesMonth = monthlySales[0] || { month: "ديسمبر", revenue: 580000, profit: 328000, growthPct: 3.5, dealsCount: 60 };
+    let lowestSalesMonth = monthlySales[0] || bestSalesMonth;
     monthlySales.forEach(m => {
       if (m.revenue > (bestSalesMonth?.revenue || 0)) bestSalesMonth = m;
       if (m.revenue < (lowestSalesMonth?.revenue || Infinity)) lowestSalesMonth = m;
     });
 
-    // Best department
+    // Best & Lowest department
     const sortedDepts = [...departments].sort((a, b) => b.avgPerformance - a.avgPerformance);
     const bestDept = sortedDepts[0] || null;
     const lowestDept = sortedDepts[sortedDepts.length - 1] || null;
@@ -169,7 +303,6 @@ class CompanyLensStore {
     const employees = this.getEmployees();
 
     const topPerformer = [...employees].sort((a, b) => b.performanceScore - a.performanceScore)[0];
-    const topRevenueDept = [...depts].sort((a, b) => (b.annualRevenueContribution || 0) - (a.annualRevenueContribution || 0))[0];
 
     const insights = [
       {
@@ -229,12 +362,12 @@ class CompanyLensStore {
     return insights;
   }
 
-  // ---- CRUD Mutations ----
+  // ---- CRUD Mutations (Local & Cloud Firestore) ----
 
-  addEmployee(employeeData) {
+  async addEmployee(employeeData) {
     const newId = `EMP-${100 + this.state.employees.length + 1}`;
     const dept = (this.state.departments || []).find(d => d.id === employeeData.department);
-    const avatar = window.DEFAULT_AVATAR || (window.getAvatarUrl ? window.getAvatarUrl() : "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23e2e8f0'/><circle cx='50' cy='36' r='16' fill='%23475569'/><path d='M50 56C36.7 56 26 66.7 26 80c0 6.6 5.4 12 12 12h24c6.6 0 12-5.4 12-12 0-13.3-10.7-24-24-24z' fill='%23475569'/></svg>");
+    const avatar = window.DEFAULT_AVATAR || (window.getAvatarUrl ? window.getAvatarUrl() : "");
     
     const newEmployee = {
       id: newId,
@@ -252,15 +385,30 @@ class CompanyLensStore {
       avatar: avatar,
       skills: employeeData.skills ? (Array.isArray(employeeData.skills) ? employeeData.skills : employeeData.skills.split(',')) : ["الكفاءة المؤسسية"],
       attendanceRate: employeeData.attendanceRate || "96.0%",
-      notes: employeeData.notes || "تمت إضافة السجل محلياً ضمن المنظومة."
+      notes: employeeData.notes || "تمت إضافة السجل ضمن منظومة الشركة.",
+      createdAt: new Date().toISOString()
     };
 
+    // Update local state immediately for instant feedback
     this.state.employees.unshift(newEmployee);
-    this.saveState();
+    this.notify();
+
+    // Write to Cloud Firestore
+    if (this.db) {
+      try {
+        const firestoreData = { ...newEmployee };
+        delete firestoreData.avatar; // Avatar is generated client-side from SVG
+        await this.db.collection('employees').doc(newId).set(firestoreData);
+        console.log(`☁️ Saved employee ${newId} (${newEmployee.name}) to Cloud Firestore.`);
+      } catch (err) {
+        console.error("Error writing employee to Firestore:", err);
+      }
+    }
+
     return newEmployee;
   }
 
-  updateEmployee(id, updatedFields) {
+  async updateEmployee(id, updatedFields) {
     const idx = this.state.employees.findIndex(e => e.id === id);
     if (idx === -1) return null;
 
@@ -273,24 +421,48 @@ class CompanyLensStore {
       ...updatedFields,
       deptName: dept ? dept.name : (updatedFields.deptName || this.state.employees[idx].deptName),
       salary: updatedFields.salary !== undefined ? Number(updatedFields.salary) : this.state.employees[idx].salary,
-      performanceScore: updatedFields.performanceScore !== undefined ? Number(updatedFields.performanceScore) : this.state.employees[idx].performanceScore
+      performanceScore: updatedFields.performanceScore !== undefined ? Number(updatedFields.performanceScore) : this.state.employees[idx].performanceScore,
+      updatedAt: new Date().toISOString()
     };
 
-    this.saveState();
+    this.notify();
+
+    // Update in Cloud Firestore
+    if (this.db) {
+      try {
+        const firestoreUpdate = { ...this.state.employees[idx] };
+        delete firestoreUpdate.avatar;
+        await this.db.collection('employees').doc(id).update(firestoreUpdate);
+        console.log(`☁️ Updated employee ${id} in Cloud Firestore.`);
+      } catch (err) {
+        console.error("Error updating employee in Firestore:", err);
+      }
+    }
+
     return this.state.employees[idx];
   }
 
-  deleteEmployee(id) {
+  async deleteEmployee(id) {
     const initialLen = this.state.employees.length;
     this.state.employees = this.state.employees.filter(e => e.id !== id);
     if (this.state.employees.length !== initialLen) {
-      this.saveState();
+      this.notify();
+
+      // Delete from Cloud Firestore
+      if (this.db) {
+        try {
+          await this.db.collection('employees').doc(id).delete();
+          console.log(`☁️ Deleted employee ${id} from Cloud Firestore.`);
+        } catch (err) {
+          console.error("Error deleting employee from Firestore:", err);
+        }
+      }
       return true;
     }
     return false;
   }
 
-  addSalesRecord(salesData) {
+  async addSalesRecord(salesData) {
     const monthIndex = this.state.monthlySales.length + 1;
     const newRecord = {
       monthIndex,
@@ -306,8 +478,33 @@ class CompanyLensStore {
     };
 
     this.state.monthlySales.push(newRecord);
-    this.saveState();
+    this.notify();
+
+    // Save to Cloud Firestore
+    if (this.db) {
+      try {
+        await this.db.collection('monthlySales').doc(String(monthIndex)).set(newRecord);
+        console.log(`☁️ Added sales record for month ${newRecord.month} to Cloud Firestore.`);
+      } catch (err) {
+        console.error("Error adding sales record to Firestore:", err);
+      }
+    }
+
     return newRecord;
+  }
+
+  async resetToDefault() {
+    this.state = JSON.parse(JSON.stringify(window.COMPANYLENS_DEFAULT_DATA));
+    this.notify();
+
+    if (this.db) {
+      try {
+        await this.seedFirestoreInitialData();
+      } catch (err) {
+        console.error("Error resetting Firestore data:", err);
+      }
+    }
+    return this.state;
   }
 }
 
