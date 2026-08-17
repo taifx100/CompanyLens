@@ -1,0 +1,429 @@
+<!DOCTYPE html><html class="h-full" dir="rtl" lang="ar" style=""><head>
+<script>window.location.replace('../#/employees');</script>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>الموظفون - CompanyLens</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist:wght@600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#b4c5ff",
+                    "surface-container-high": "#e1e8fd",
+                    "surface-container-lowest": "#ffffff",
+                    "on-background": "#141b2b",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "inverse-on-surface": "#edf0ff",
+                    "primary-fixed": "#dbe1ff",
+                    "tertiary": "#006242",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "surface-bright": "#f9f9ff",
+                    "on-primary-fixed": "#00174b",
+                    "surface-container-highest": "#dce2f7",
+                    "tertiary-fixed": "#6ffbbe",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f1f3ff",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#3e4755",
+                    "surface-tint": "#0053db",
+                    "outline": "#737686",
+                    "secondary-fixed": "#d9e3f4",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#eeefff",
+                    "on-secondary-fixed": "#121c28",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#e9edff",
+                    "primary": "#004ac6",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "secondary-fixed-dim": "#bdc7d8",
+                    "on-tertiary-container": "#bdffdb",
+                    "outline-variant": "#c3c6d7",
+                    "on-surface-variant": "#434655",
+                    "on-surface": "#141b2b",
+                    "primary-container": "#2563eb",
+                    "error": "#ba1a1a",
+                    "background": "#f9f9ff",
+                    "on-secondary-container": "#596372",
+                    "surface": "#f9f9ff",
+                    "tertiary-container": "#007d55",
+                    "inverse-surface": "#293040",
+                    "surface-variant": "#dce2f7",
+                    "surface-dim": "#d3daef",
+                    "on-tertiary-fixed": "#002113",
+                    "secondary": "#555f6d",
+                    "secondary-container": "#d6e0f1",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin": "32px",
+                    "2xl": "48px",
+                    "lg": "24px",
+                    "gutter": "24px",
+                    "sm": "8px",
+                    "xs": "4px",
+                    "base": "4px",
+                    "xl": "32px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": [
+                            "Tajawal", "Geist"
+                    ],
+                    "body-sm": [
+                            "Tajawal", "Inter"
+                    ],
+                    "body-md": [
+                            "Tajawal", "Inter"
+                    ],
+                    "headline-lg-mobile": [
+                            "Tajawal", "Geist"
+                    ],
+                    "body-lg": [
+                            "Tajawal", "Inter"
+                    ],
+                    "display-lg": [
+                            "Tajawal", "Geist"
+                    ],
+                    "headline-lg": [
+                            "Tajawal", "Geist"
+                    ],
+                    "headline-sm": [
+                            "Tajawal", "Geist"
+                    ],
+                    "label-md": [
+                            "Tajawal", "Inter"
+                    ],
+                    "label-sm": [
+                            "Tajawal", "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "28px",
+                            {
+                                    "lineHeight": "36px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-sm": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.01em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface h-full flex flex-col font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full bg-surface dark:bg-on-background border-b border-outline-variant dark:border-outline sticky top-0 z-50 transition-colors duration-200 h-16">
+  <div class="flex items-center w-1/3 px-margin">
+    <span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim cursor-pointer">search</span>
+  </div>
+  <div class="flex justify-center items-center w-1/3">
+    <span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">CompanyLens</span>
+  </div>
+  <div class="flex items-center justify-end gap-lg w-1/3 px-margin">
+    <nav class="hidden md:flex gap-lg">
+      <a class="text-on-surface-variant dark:text-outline-variant font-label-md text-label-md hover:bg-surface-container-low dark:hover:bg-surface-variant px-sm py-xs rounded transition-colors duration-200" href="#">الرئيسية</a>
+      <a class="text-on-surface-variant dark:text-outline-variant font-label-md text-label-md hover:bg-surface-container-low dark:hover:bg-surface-variant px-sm py-xs rounded transition-colors duration-200" href="#">البيانات</a>
+      <a class="text-on-surface-variant dark:text-outline-variant font-label-md text-label-md hover:bg-surface-container-low dark:hover:bg-surface-variant px-sm py-xs rounded transition-colors duration-200" href="#">الموظفين</a>
+    </nav>
+    <span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim cursor-pointer">analytics</span>
+  </div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- NavigationDrawer -->
+<aside class="bg-surface dark:bg-on-background text-primary dark:text-primary-fixed-dim border-l border-outline-variant dark:border-outline fixed right-0 top-0 h-full w-72 flex flex-col p-md gap-sm transition-all duration-200 ease-in-out hidden md:flex z-40 pt-lg mt-[64px]">
+<div class="flex items-center gap-md p-sm mb-lg">
+<img alt="User profile picture" class="w-12 h-12 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a corporate user named Alex Miller, softly lit in a modern office environment, high resolution and clean aesthetic fitting a corporate dashboard." src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23e2e8f0'/><circle cx='50' cy='36' r='16' fill='%23475569'/><path d='M50 56C36.7 56 26 66.7 26 80c0 6.6 5.4 12 12 12h24c6.6 0 12-5.4 12-12 0-13.3-10.7-24-24-24z' fill='%23475569'/></svg>">
+<div class="flex flex-col text-right">
+<span class="font-headline-sm text-headline-sm font-semibold">أحمد العتيبي</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">صلاحيات الإدارة</span>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto">
+<ul class="flex flex-col gap-xs">
+<li class="">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-surface-variant font-label-md text-label-md rounded-full transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                            لوحة القيادة
+                        </a>
+</li>
+<li class="">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-surface-variant font-label-md text-label-md rounded-full transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+                            البيانات
+                        </a>
+</li>
+<li class="">
+<a class="flex items-center gap-md px-md py-sm bg-secondary-container dark:bg-primary-container text-on-secondary-container dark:text-on-primary-container font-label-md text-label-md rounded-full transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+                            الموظفون
+                        </a>
+</li>
+<li class="">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-surface-variant font-label-md text-label-md rounded-full transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+                            المبيعات
+                        </a>
+</li>
+<li class="">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-surface-variant font-label-md text-label-md rounded-full transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+                            المالية
+                        </a>
+</li>
+<li class="">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-surface-variant font-label-md text-label-md rounded-full transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="lightbulb">lightbulb</span>
+                            الرؤى
+                        </a>
+</li>
+<li class="">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-surface-variant font-label-md text-label-md rounded-full transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+                            اسأل البيانات
+                        </a>
+</li>
+<li class="">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-surface-variant font-label-md text-label-md rounded-full transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+                            التقارير
+                        </a>
+</li>
+</ul>
+</nav>
+<div class="mt-auto px-md py-sm border-t border-outline-variant flex items-center gap-md cursor-pointer text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">الإعدادات</span>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto w-full md:mr-72 bg-background p-md md:p-margin pb-24 md:pb-margin pt-20 md:pt-margin">
+<!-- Page Header -->
+<div class="mb-2xl">
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-xs">الموظفون</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">إدارة القوى العاملة والأداء.</p>
+</div>
+<!-- KPIs -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md md:gap-gutter mb-2xl">
+<!-- KPI Card 1 -->
+<div class="bg-surface border border-outline-variant rounded-lg p-lg flex flex-col hover:border-outline transition-colors duration-200">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider mb-sm">إجمالي الموظفين</span>
+<span class="font-display-lg text-display-lg text-primary">124</span>
+</div>
+<!-- KPI Card 2 -->
+<div class="bg-surface border border-outline-variant rounded-lg p-lg flex flex-col hover:border-outline transition-colors duration-200">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider mb-sm">نشط</span>
+<span class="font-display-lg text-display-lg text-tertiary">118</span>
+</div>
+<!-- KPI Card 3 -->
+<div class="bg-surface border border-outline-variant rounded-lg p-lg flex flex-col hover:border-outline transition-colors duration-200">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider mb-sm">متوسط الحضور</span>
+<span class="font-display-lg text-display-lg text-primary">96%</span>
+</div>
+</div>
+<!-- Toolbar (Search & Filter) -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-md mb-lg">
+<div class="relative w-full md:w-96">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pr-10 pl-4 py-2 bg-surface border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface placeholder-outline focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors" placeholder="البحث عن الموظفين..." type="text">
+</div>
+<div class="w-full md:w-auto">
+<select class="w-full md:w-auto bg-surface border border-outline-variant rounded-lg px-4 py-2 font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors appearance-none cursor-pointer pl-10 relative">
+<option value="">جميع الأقسام</option>
+<option value="engineering">الهندسة</option>
+<option value="sales">المبيعات</option>
+<option value="marketing">التسويق</option>
+<option value="design">التصميم</option>
+</select>
+</div>
+</div><div class="bg-surface border border-outline-variant rounded-xl p-lg mb-lg">
+  <h2 class="font-headline-sm text-headline-sm text-on-surface mb-md">القوى العاملة</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+    <div class="flex flex-col">
+      <span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider mb-xs">نسبة الحضور</span>
+      <span class="font-headline-md text-headline-md text-primary">96.4%</span>
+    </div>
+    <div class="flex flex-col">
+      <span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider mb-xs">نسبة الغياب</span>
+      <span class="font-headline-md text-headline-md text-error">3.6%</span>
+    </div>
+    <div class="flex flex-col">
+      <span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider mb-xs">متوسط ساعات العمل</span>
+      <span class="font-headline-md text-headline-md text-on-surface">7.8 س</span>
+    </div>
+  </div>
+</div>
+<!-- Employee List / Table (Bento style grid adaptation for desktop, list for mobile) -->
+<div class="bg-surface border border-outline-variant rounded-xl overflow-hidden">
+<!-- Header (Hidden on Mobile) -->
+<div class="hidden md:grid grid-cols-12 gap-sm px-lg py-sm bg-surface-container-low border-b border-outline-variant font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+<div class="col-span-4">الموظف</div>
+<div class="col-span-3">القسم</div>
+<div class="col-span-3">الحضور</div>
+<div class="col-span-2 text-left">الحالة</div>
+</div>
+<!-- Rows -->
+<div class="flex flex-col divide-y divide-outline-variant">
+<!-- Employee Row 1 -->
+<!-- Employee Row 2 -->
+<a class="grid grid-cols-1 md:grid-cols-12 gap-md md:gap-sm p-md md:px-lg md:py-md items-center hover:bg-surface-container-low transition-colors duration-150 group cursor-pointer" href="#">
+<div class="col-span-1 md:col-span-4 flex items-center gap-md">
+<img alt="Marcus Chen" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="Professional headshot of a male sales executive, warm lighting, wearing a navy suit, modern corporate office background, high contrast." src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23e2e8f0'/><circle cx='50' cy='36' r='16' fill='%23475569'/><path d='M50 56C36.7 56 26 66.7 26 80c0 6.6 5.4 12 12 12h24c6.6 0 12-5.4 12-12 0-13.3-10.7-24-24-24z' fill='%23475569'/></svg>">
+<div>
+<h3 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">فيصل الدوسري</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant md:hidden">المبيعات • نشط</p>
+</div>
+</div>
+<div class="col-span-1 md:col-span-3 hidden md:flex items-center">
+<span class="bg-surface-container-high px-2 py-1 rounded font-body-sm text-body-sm text-on-surface">المبيعات</span>
+</div>
+<div class="col-span-1 md:col-span-3 flex items-center gap-sm">
+<div class="w-full md:w-32 h-2 bg-surface-container-high rounded-full overflow-hidden flex-1 md:flex-none">
+<div class="h-full bg-tertiary rounded-full" style="width: 92%;"></div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant w-8">92%</span>
+</div>
+<div class="col-span-1 md:col-span-2 hidden md:flex justify-end items-center">
+<span class="inline-flex items-center gap-xs px-2 py-1 rounded-full bg-tertiary-container/10 text-tertiary font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> نشط
+                            </span>
+</div>
+</a>
+<!-- Employee Row 3 (On Leave) -->
+<a class="grid grid-cols-1 md:grid-cols-12 gap-md md:gap-sm p-md md:px-lg md:py-md items-center hover:bg-surface-container-low transition-colors duration-150 group cursor-pointer opacity-75" href="#">
+<div class="col-span-1 md:col-span-4 flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-on-surface-variant font-label-md">
+                                س ن
+                            </div>
+<div>
+<h3 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">سارة النجار</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant md:hidden">التصميم • في إجازة</p>
+</div>
+</div>
+<div class="col-span-1 md:col-span-3 hidden md:flex items-center">
+<span class="bg-surface-container-high px-2 py-1 rounded font-body-sm text-body-sm text-on-surface">التصميم</span>
+</div>
+<div class="col-span-1 md:col-span-3 flex items-center gap-sm">
+<div class="w-full md:w-32 h-2 bg-surface-container-high rounded-full overflow-hidden flex-1 md:flex-none">
+<div class="h-full bg-surface-variant rounded-full" style="width: 100%;"></div>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant w-8">-</span>
+</div>
+<div class="col-span-1 md:col-span-2 hidden md:flex justify-end items-center">
+<span class="inline-flex items-center gap-xs px-2 py-1 rounded-full bg-surface-variant text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-outline"></span> في إجازة
+                            </span>
+</div>
+</a>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="bg-surface dark:bg-on-background fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-2 pt-2 md:hidden border-t border-outline-variant dark:border-outline shadow-sm text-primary dark:text-primary-fixed-dim">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-surface-variant scale-95 active:scale-90 transition-transform p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">الرئيسية</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-full px-4 py-1 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="groups">groups</span>
+<span class="font-label-sm text-label-sm">الموظفون</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-surface-variant scale-95 active:scale-90 transition-transform p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="payments">payments</span>
+<span class="font-label-sm text-label-sm">المبيعات</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-surface-variant scale-95 active:scale-90 transition-transform p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="lightbulb">lightbulb</span>
+<span class="font-label-sm text-label-sm">الرؤى</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-low dark:hover:bg-surface-variant scale-95 active:scale-90 transition-transform p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="smart_toy">smart_toy</span>
+<span class="font-label-sm text-label-sm">اسأل</span>
+</a>
+</nav>
+
+
+
+
+</body></html>

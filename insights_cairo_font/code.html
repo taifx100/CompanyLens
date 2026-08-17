@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar" style=""><head>
+<script>window.location.replace('../#/insights');</script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CompanyLens - الرؤى</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Arabic Font -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration (Provided) -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-container-high": "#e1e8fd",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#141b2b",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "inverse-on-surface": "#edf0ff",
+                        "primary-fixed": "#dbe1ff",
+                        "tertiary": "#006242",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "surface-bright": "#f9f9ff",
+                        "on-primary-fixed": "#00174b",
+                        "surface-container-highest": "#dce2f7",
+                        "tertiary-fixed": "#6ffbbe",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f1f3ff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#3e4755",
+                        "surface-tint": "#0053db",
+                        "outline": "#737686",
+                        "secondary-fixed": "#d9e3f4",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#eeefff",
+                        "on-secondary-fixed": "#121c28",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#e9edff",
+                        "primary": "#004ac6",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "secondary-fixed-dim": "#bdc7d8",
+                        "on-tertiary-container": "#bdffdb",
+                        "outline-variant": "#c3c6d7",
+                        "on-surface-variant": "#434655",
+                        "on-surface": "#141b2b",
+                        "primary-container": "#2563eb",
+                        "error": "#ba1a1a",
+                        "background": "#f9f9ff",
+                        "on-secondary-container": "#596372",
+                        "surface": "#f9f9ff",
+                        "tertiary-container": "#007d55",
+                        "inverse-surface": "#293040",
+                        "surface-variant": "#dce2f7",
+                        "surface-dim": "#d3daef",
+                        "on-tertiary-fixed": "#002113",
+                        "secondary": "#555f6d",
+                        "secondary-container": "#d6e0f1",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin": "32px",
+                        "2xl": "48px",
+                        "lg": "24px",
+                        "gutter": "24px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "base": "4px",
+                        "xl": "32px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Cairo"],
+                        "body-sm": ["Cairo"],
+                        "body-md": ["Cairo"],
+                        "headline-lg-mobile": ["Cairo"],
+                        "body-lg": ["Cairo"],
+                        "display-lg": ["Cairo"],
+                        "headline-lg": ["Cairo"],
+                        "headline-sm": ["Cairo"],
+                        "label-md": ["Cairo"],
+                        "label-sm": ["Cairo"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased flex min-h-screen">
+<!-- NavigationDrawer (Desktop) -->
+<aside class="hidden md:flex flex-col bg-surface border-l border-outline-variant fixed right-0 top-0 h-full w-72 p-md gap-sm z-50">
+<!-- Profile Header -->
+<div class="flex items-center gap-md mb-xl p-sm">
+<div class="w-12 h-12 rounded-full overflow-hidden shrink-0 bg-surface-container-highest">
+<img alt="صورة الملف الشخصي" class="w-full h-full object-cover" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23e2e8f0'/><circle cx='50' cy='36' r='16' fill='%23475569'/><path d='M50 56C36.7 56 26 66.7 26 80c0 6.6 5.4 12 12 12h24c6.6 0 12-5.4 12-12 0-13.3-10.7-24-24-24z' fill='%23475569'/></svg>"/>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">أحمد سالم</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">صلاحيات مسؤول</span>
+<span class="font-label-sm text-label-sm text-primary mt-1 cursor-pointer">الإعدادات</span>
+</div>
+</div>
+<!-- Nav Items -->
+<nav class="flex flex-col gap-xs flex-1">
+<a class="flex items-center gap-md px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                لوحة التحكم
+            </a>
+<a class="flex items-center gap-md px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+                البيانات
+            </a>
+<a class="flex items-center gap-md px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+                الموظفين
+            </a>
+<a class="flex items-center gap-md px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+                المبيعات
+            </a>
+<a class="flex items-center gap-md px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+                المالية
+            </a>
+<!-- Active Item -->
+<a class="flex items-center gap-md px-4 py-3 rounded-full bg-secondary-container text-on-secondary-container transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined fill" data-icon="lightbulb" data-weight="fill">lightbulb</span>
+                الرؤى
+            </a>
+<a class="flex items-center gap-md px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+                اسأل البيانات
+            </a>
+<a class="flex items-center gap-md px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container-low transition-all duration-200 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+                التقارير
+            </a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 md:mr-72 pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full bg-surface dark:bg-on-background border-b border-outline-variant dark:border-outline sticky top-0 z-50 transition-colors duration-200 h-16"><div class="flex items-center w-1/3 px-margin">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim cursor-pointer" data-icon="search">search</span>
+</div>
+<div class="flex justify-center items-center w-1/3">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">CompanyLens</span>
+</div>
+<div class="flex items-center justify-end gap-lg w-1/3 px-margin">
+<nav class="hidden md:flex gap-lg">
+<a class="text-on-surface-variant dark:text-outline-variant font-label-md text-label-md hover:bg-surface-container-low dark:hover:bg-surface-variant px-sm py-xs rounded transition-colors duration-200" href="#">الرئيسية</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-label-md text-label-md hover:bg-surface-container-low dark:hover:bg-surface-variant px-sm py-xs rounded transition-colors duration-200" href="#">البيانات</a>
+<a class="text-on-surface-variant dark:text-outline-variant font-label-md text-label-md hover:bg-surface-container-low dark:hover:bg-surface-variant px-sm py-xs rounded transition-colors duration-200" href="#">الموظفين</a>
+</nav>
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim cursor-pointer" data-icon="analytics">analytics</span>
+</div></header>
+<!-- Insights Canvas -->
+<div class="p-margin flex flex-col gap-2xl max-w-[1440px] mx-auto w-full">
+<section class="flex flex-col gap-sm">
+<h1 class="font-headline-lg text-headline-lg md:text-headline-lg text-on-surface font-bold">رؤية قابلة للتنفيذ</h1>
+</section>
+<!-- Bento Grid / Cards Layout -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Card 1: Workforce -->
+<article class="bg-surface border border-outline-variant rounded-xl p-lg flex flex-col gap-md hover:border-outline hover:shadow-[0px_2px_4px_rgba(0,0,0,0.03)] transition-all duration-200 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-1 h-full bg-error"></div>
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">القوى العاملة</h3>
+</div>
+<span class="bg-error-container text-on-error-container font-label-sm text-label-sm px-2 py-1 rounded-DEFAULT inline-flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+                            شديد الأهمية
+                        </span>
+</div>
+<div class="flex-1 mt-sm">
+<p class="font-body-lg text-body-lg text-on-surface mb-2 font-bold">انخفاض الحضور بنسبة 4٪</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">تم اكتشاف انخفاض كبير في الحضور الصباحي للقسم (أ) خلال الـ 72 ساعة الماضية. يتجاوز هذا الانحراف حد التباين القياسي.</p>
+</div>
+<div class="mt-md pt-sm border-t border-surface-variant flex justify-end">
+<button class="bg-primary-container text-on-primary-container font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-primary hover:text-on-primary transition-colors duration-200">
+                            عرض التفاصيل
+                        </button>
+</div>
+</article>
+<!-- Card 2: Sales -->
+<article class="bg-surface border border-outline-variant rounded-xl p-lg flex flex-col gap-md hover:border-outline hover:shadow-[0px_2px_4px_rgba(0,0,0,0.03)] transition-all duration-200 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-1 h-full bg-tertiary"></div>
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">المبيعات</h3>
+</div>
+<span class="bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-2 py-1 rounded-DEFAULT inline-flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+                            رؤية إيجابية
+                        </span>
+</div>
+<div class="flex-1 mt-sm">
+<p class="font-body-lg text-body-lg text-on-surface mb-2 font-bold">نمو المبيعات بنسبة 12٪</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">المنتج (أ) يقود زيادة ملحوظة في توقعات إيرادات الربع الثالث. تظهر المنطقة الغربية أقوى معدلات الاعتماد.</p>
+</div>
+<div class="mt-md pt-sm border-t border-surface-variant flex justify-end">
+<button class="border border-outline-variant bg-surface text-on-surface-variant font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-surface-container-low transition-colors duration-200">
+                            عرض التفاصيل
+                        </button>
+</div>
+</article>
+<!-- Card 3: Finance -->
+<article class="bg-surface border border-outline-variant rounded-xl p-lg flex flex-col gap-md hover:border-outline hover:shadow-[0px_2px_4px_rgba(0,0,0,0.03)] transition-all duration-200 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-1 h-full bg-[#f59e0b]"></div>
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="account_balance">account_balance</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">المالية</h3>
+</div>
+<span class="bg-[#fef3c7] text-[#92400e] font-label-sm text-label-sm px-2 py-1 rounded-DEFAULT inline-flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">info</span>
+                            تحذير
+                        </span>
+</div>
+<div class="flex-1 mt-sm">
+<p class="font-body-lg text-body-lg text-on-surface mb-2 font-bold">إنفاق غير معتاد في التسويق</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">تم اكتشاف زيادة بنسبة 15٪ مقارنة بالمتوسط المتحرك في آخر 14 يومًا. مدفوعًا بشكل أساسي بالإنفاق الإعلاني في الحملات الجديدة.</p>
+</div>
+<div class="mt-md pt-sm border-t border-surface-variant flex justify-end">
+<button class="border border-outline-variant bg-surface text-on-surface-variant font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-surface-container-low transition-colors duration-200">
+                            عرض التفاصيل
+                        </button>
+</div>
+</article>
+<!-- Card 4: Inventory -->
+<article class="bg-surface border border-outline-variant rounded-xl p-lg flex flex-col gap-md hover:border-outline hover:shadow-[0px_2px_4px_rgba(0,0,0,0.03)] transition-all duration-200 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-1 h-full bg-error"></div>
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">المخزون</h3>
+</div>
+<span class="bg-error-container text-on-error-container font-label-sm text-label-sm px-2 py-1 rounded-DEFAULT inline-flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">priority_high</span>
+                            تنبيه
+                        </span>
+</div>
+<div class="flex-1 mt-sm">
+<p class="font-body-lg text-body-lg text-on-surface mb-2 font-bold">تنبيه انخفاض المخزون</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">3 مكونات رئيسية حاليًا تحت عتبات التشغيل القياسية في المستودع (ب). إعادة الطلب مطلوبة لمنع تأخير التسليم.</p>
+</div>
+<div class="mt-md pt-sm border-t border-surface-variant flex justify-end">
+<button class="bg-primary-container text-on-primary-container font-label-md text-label-md px-4 py-2 rounded-lg hover:bg-primary hover:text-on-primary transition-colors duration-200">
+                            عرض التفاصيل
+                        </button>
+</div>
+</article>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden bg-surface fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-2 pt-2 shadow-sm border-t border-outline-variant transition-transform">
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-low rounded-lg p-1 min-w-[64px]" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+            الرئيسية
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-low rounded-lg p-1 min-w-[64px]" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="groups">groups</span>
+            الموظفين
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-low rounded-lg p-1 min-w-[64px]" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="payments">payments</span>
+            المبيعات
+        </a>
+<!-- Active Item -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 font-label-sm text-label-sm scale-95 active:scale-90 transition-transform min-w-[64px]" href="#">
+<span class="material-symbols-outlined fill mb-1" data-icon="lightbulb" data-weight="fill">lightbulb</span>
+            الرؤى
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-low rounded-lg p-1 min-w-[64px]" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="smart_toy">smart_toy</span>
+            اسأل
+        </a>
+</nav>
+</body></html>

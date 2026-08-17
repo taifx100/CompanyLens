@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html class="light" dir="rtl" lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>CompanyLens - منصة ذكاء الأعمال والتحليلات المؤسسية</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#004ac6",
+            "primary-container": "#2563eb",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#eeefff",
+            "surface": "#ffffff",
+            "background": "#f9f9ff",
+            "on-surface": "#141b2b",
+            "on-surface-variant": "#434655",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f1f3ff",
+            "surface-container": "#e9edff",
+            "surface-container-high": "#e1e8fd",
+            "surface-container-highest": "#dce2f7",
+            "outline": "#737686",
+            "outline-variant": "#c3c6d7",
+            "tertiary": "#006242",
+            "tertiary-container": "#007d55",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "secondary": "#555f6d",
+            "secondary-container": "#d6e0f1"
+          },
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+            cairo: ['Cairo', 'sans-serif'],
+            inter: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background-color: #f9f9ff;
+    }
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f3ff;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c3c6d7;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #737686;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed top-5 left-5 z-[9999] flex flex-col gap-2 max-w-md pointer-events-none"></div>
+
+  <!-- Top Global Navigation Bar -->
+  <header class="flex justify-between items-center w-full bg-surface border-b border-outline-variant sticky top-0 z-40 h-16 px-4 md:px-8 shadow-sm">
+    <!-- Right side: Logo & Brand -->
+    <div class="flex items-center gap-3 w-1/3">
+      <a href="#/dashboard" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+          <span class="material-symbols-outlined text-xl">analytics</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-lg text-primary leading-tight">CompanyLens</span>
+          <span class="text-[10px] text-on-surface-variant font-medium hidden sm:inline">منصة ذكاء الأعمال</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Center: Active Page Title & Quick Search -->
+    <div class="flex items-center justify-center w-1/3 text-center">
+      <div class="relative w-full max-w-xs hidden md:block">
+        <span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant text-sm">search</span>
+        <input 
+          id="globalSearchInput"
+          type="text" 
+          placeholder="ابحث أو اسأل بالذكاء الاصطناعي... (اضغط Enter)" 
+          class="w-full bg-surface-container-low border border-outline-variant/60 rounded-full py-1.5 pr-9 pl-4 text-xs text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+        />
+      </div>
+      <span id="currentPageTitle" class="font-bold text-base text-on-surface md:hidden">لوحة التحكم</span>
+    </div>
+
+    <!-- Left side: Quick Actions & Profile Menu -->
+    <div class="flex items-center justify-end gap-3 w-1/3">
+      <a href="#/ask-data" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 text-primary hover:bg-primary/20 text-xs font-bold transition-colors">
+        <span class="material-symbols-outlined text-sm">smart_toy</span>
+        <span>اسأل بياناتك</span>
+      </a>
+
+      <!-- Profile pill -->
+      <div class="flex items-center gap-2.5 p-1 pr-2 rounded-full border border-outline-variant/70 bg-surface-container-lowest">
+        <img 
+          src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23e2e8f0'/><circle cx='50' cy='36' r='16' fill='%23475569'/><path d='M50 56C36.7 56 26 66.7 26 80c0 6.6 5.4 12 12 12h24c6.6 0 12-5.4 12-12 0-13.3-10.7-24-24-24z' fill='%23475569'/></svg>" 
+          alt="User Profile" 
+          class="w-8 h-8 rounded-full object-cover border border-primary/20"
+        />
+        <div class="hidden lg:flex flex-col text-right pl-2">
+          <span class="text-xs font-bold text-on-surface leading-none">أحمد الحربي</span>
+          <span class="text-[10px] text-on-surface-variant mt-0.5">مسؤول تنفيذي</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- App Layout: Sidebar + Main Content -->
+  <div class="flex-1 flex overflow-hidden">
+
+    <!-- Desktop Sidebar Navigation -->
+    <aside class="hidden md:flex flex-col justify-between w-64 bg-surface border-l border-outline-variant p-4 flex-shrink-0 z-30">
+      <div class="flex flex-col gap-1.5">
+        <div class="px-3 py-2 text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">
+          التنقل الرئيسي
+        </div>
+
+        <a href="#/dashboard" data-nav-link="dashboard" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all">
+          <span class="material-symbols-outlined text-lg">dashboard</span>
+          <span>لوحة التحكم</span>
+        </a>
+
+        <a href="#/employees" data-nav-link="employees" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all">
+          <span class="material-symbols-outlined text-lg">badge</span>
+          <span>الموظفون والكفاءات</span>
+        </a>
+
+        <a href="#/departments" data-nav-link="departments" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all">
+          <span class="material-symbols-outlined text-lg">domain</span>
+          <span>الأقسام والموازنات</span>
+        </a>
+
+        <a href="#/sales" data-nav-link="sales" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all">
+          <span class="material-symbols-outlined text-lg">payments</span>
+          <span>المبيعات والإيرادات</span>
+        </a>
+
+        <a href="#/insights" data-nav-link="insights" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all">
+          <span class="material-symbols-outlined text-lg">lightbulb</span>
+          <span>الرؤى والتحليلات</span>
+        </a>
+
+        <a href="#/data-management" data-nav-link="data-management" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all">
+          <span class="material-symbols-outlined text-lg">dataset</span>
+          <span>إدارة البيانات</span>
+        </a>
+
+        <a href="#/ask-data" data-nav-link="ask-data" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all">
+          <span class="material-symbols-outlined text-lg">smart_toy</span>
+          <span>اسأل بياناتك (AI)</span>
+        </a>
+      </div>
+
+      <!-- Quick Reset / Demo Info Card in Sidebar -->
+      <div class="mt-6 p-3 bg-surface-container-low rounded-xl border border-outline-variant/60 flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold text-on-surface">وضع العرض التجريبي</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        </div>
+        <p class="text-[10px] text-on-surface-variant leading-relaxed">
+          جميع التغييرات تُحفظ محلياً في المتصفح. يمكنك استعادة البيانات الأصلية في أي وقت.
+        </p>
+        <button onclick="window.resetDemoData()" class="w-full py-1.5 px-2 bg-surface hover:bg-surface-container text-primary border border-outline-variant rounded-lg text-[11px] font-bold transition-colors">
+          إعادة تعيين البيانات
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content View Area -->
+    <main class="flex-1 overflow-y-auto pb-24 md:pb-12 px-4 sm:px-6 lg:px-8 pt-6">
+      <div class="max-w-7xl mx-auto flex flex-col gap-6">
+
+        <!-- ========================================== -->
+        <!-- VIEW 1: DASHBOARD                          -->
+        <!-- ========================================== -->
+        <section id="view-dashboard" data-view-section class="flex flex-col gap-6">
+          <!-- Welcome Header -->
+          <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 bg-surface p-6 rounded-2xl border border-outline-variant shadow-sm">
+            <div>
+              <h1 class="text-xl sm:text-2xl font-bold text-on-surface">صباح الخير، أحمد الحربي 👋</h1>
+              <p class="text-xs sm:text-sm text-on-surface-variant mt-1">نظرة عامة ومباشرة على أداء ومؤشرات الشركة لعام 2025/2026.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <a href="#/ask-data" class="flex items-center gap-1.5 px-4 py-2 bg-primary text-white rounded-xl text-xs font-bold shadow-sm hover:bg-primary-container transition-all">
+                <span class="material-symbols-outlined text-base">chat</span>
+                <span>استعلام بالذكاء الاصطناعي</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- KPI Bento Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Total Employees -->
+            <div class="bg-surface border border-outline-variant rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-sm hover:border-primary/50 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-on-surface-variant">إجمالي الموظفين</span>
+                <span class="p-2 rounded-xl bg-blue-50 text-blue-600 material-symbols-outlined text-lg">group</span>
+              </div>
+              <div>
+                <div class="flex items-baseline gap-2">
+                  <span id="dash-total-employees" class="text-2xl font-extrabold text-on-surface">30</span>
+                  <span id="dash-active-employees" class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">30 نشط</span>
+                </div>
+                <span id="dash-dept-count" class="text-[11px] text-on-surface-variant mt-1 block">6 أقسام تشغيلية</span>
+              </div>
+            </div>
+
+            <!-- Monthly Revenue -->
+            <div class="bg-surface border border-outline-variant rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-sm hover:border-primary/50 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-on-surface-variant">الإيرادات الشهرية</span>
+                <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600 material-symbols-outlined text-lg">trending_up</span>
+              </div>
+              <div>
+                <div class="flex items-baseline gap-2">
+                  <span id="dash-monthly-revenue" class="text-2xl font-extrabold text-on-surface">580,000 ر.س</span>
+                  <span id="dash-revenue-growth" class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full dir-ltr">+14.2%</span>
+                </div>
+                <span class="text-[11px] text-on-surface-variant mt-1 block">مقارنة بالشهر السابق</span>
+              </div>
+            </div>
+
+            <!-- Net Profit -->
+            <div class="bg-surface border border-outline-variant rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-sm hover:border-primary/50 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-on-surface-variant">صافي الأرباح الشهرية</span>
+                <span class="p-2 rounded-xl bg-purple-50 text-purple-600 material-symbols-outlined text-lg">account_balance_wallet</span>
+              </div>
+              <div>
+                <span id="dash-monthly-profit" class="text-2xl font-extrabold text-on-surface">328,000 ر.س</span>
+                <span class="text-[11px] text-on-surface-variant mt-1 block">هامش ربح تشغيلي 56.5%</span>
+              </div>
+            </div>
+
+            <!-- Average Performance -->
+            <div class="bg-surface border border-outline-variant rounded-2xl p-5 flex flex-col justify-between gap-3 shadow-sm hover:border-primary/50 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-on-surface-variant">متوسط أداء الشركة</span>
+                <span class="p-2 rounded-xl bg-amber-50 text-amber-600 material-symbols-outlined text-lg">speed</span>
+              </div>
+              <div>
+                <div class="flex items-baseline gap-2">
+                  <span id="dash-avg-performance" class="text-2xl font-extrabold text-on-surface">91.2%</span>
+                  <span class="text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full">ممتاز</span>
+                </div>
+                <span class="text-[11px] text-on-surface-variant mt-1 block">المستهدف السنوي: 85%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Financial Chart & Department Bars -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Financial Chart (Spans 2 columns) -->
+            <div class="lg:col-span-2 bg-surface border border-outline-variant rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+              <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+                <div>
+                  <h2 class="text-base font-bold text-on-surface">الأداء المالي (الإيرادات مقابل المصروفات)</h2>
+                  <p class="text-xs text-on-surface-variant mt-0.5">تتبع حركة التدفقات النقدية شهرياً عبر 12 شهراً</p>
+                </div>
+                <div class="flex items-center gap-3 text-xs">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-primary"></span>
+                    <span class="text-on-surface-variant font-medium">الإيرادات (ر.س)</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-slate-400"></span>
+                    <span class="text-on-surface-variant font-medium">المصروفات</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SVG Interactive Chart Container -->
+              <div class="w-full bg-surface-container-low rounded-xl p-3 relative overflow-hidden">
+                <svg id="dash-chart-svg" class="w-full h-60"></svg>
+              </div>
+
+              <div class="flex justify-between items-center text-xs pt-2 border-t border-outline-variant/40">
+                <span class="text-on-surface-variant">البيانات محدثة تلقائياً من دفاتر المحاسبة</span>
+                <a href="#/sales" class="font-bold text-primary hover:underline flex items-center gap-1">
+                  عرض التفاصيل المالية الشاملة
+                  <span class="material-symbols-outlined text-sm">arrow_back</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Department Performance Bars -->
+            <div class="bg-surface border border-outline-variant rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <h2 class="text-base font-bold text-on-surface">أداء الأقسام</h2>
+                  <a href="#/departments" class="text-xs font-bold text-primary hover:underline">عرض الكل</a>
+                </div>
+                <p class="text-xs text-on-surface-variant mb-4">متوسط التقييم ومعدل الإنجاز الحالي</p>
+                
+                <div id="dash-dept-bars" class="flex flex-col gap-2.5">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <div class="p-3 bg-surface-container-low rounded-xl text-xs text-on-surface-variant flex items-center justify-between">
+                <span>القسم المتصدر:</span>
+                <span class="font-bold text-primary">تقنية المعلومات (94.1%)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Row: Critical Insights & Sales Highlights -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Alerts & Recommendations -->
+            <div class="bg-surface border border-outline-variant rounded-2xl p-6 shadow-sm flex flex-col gap-3">
+              <h3 class="text-base font-bold text-on-surface">التنبيهات والرؤى السريعة</h3>
+              <div id="dash-alerts-container" class="flex flex-col gap-2.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Sales Highlights Bento (Spans 2 columns) -->
+            <div class="lg:col-span-2 bg-surface border border-outline-variant rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+              <div>
+                <h3 class="text-base font-bold text-on-surface mb-1">أبرز مؤشرات المبيعات ونمو الأعمال</h3>
+                <p class="text-xs text-on-surface-variant mb-4">ملخص الأداء التجاري للربع الأخير</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div class="p-4 bg-surface-container-low rounded-xl flex flex-col gap-1">
+                    <span class="text-xs text-on-surface-variant">المنتج الأكثر طلباً</span>
+                    <span class="text-base font-bold text-on-surface">باقة المؤسسات (Enterprise)</span>
+                    <span class="text-[11px] text-emerald-600 font-semibold">+35% زيادة في الاشتراكات</span>
+                  </div>
+
+                  <div class="p-4 bg-surface-container-low rounded-xl flex flex-col gap-1">
+                    <span class="text-xs text-on-surface-variant">متوسط قيمة الصفقة</span>
+                    <span class="text-base font-bold text-on-surface">45,000 ر.س</span>
+                    <span class="text-[11px] text-on-surface-variant">لكل تعاقد سنوي</span>
+                  </div>
+
+                  <div class="p-4 bg-surface-container-low rounded-xl flex flex-col gap-1">
+                    <span class="text-xs text-on-surface-variant">معدل الاحتفاظ بالعملاء</span>
+                    <span class="text-base font-bold text-on-surface">97.8%</span>
+                    <span class="text-[11px] text-emerald-600 font-semibold">ممتاز وضمن المستهدف</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex justify-end">
+                <a href="#/sales" class="px-4 py-2 bg-surface-container hover:bg-surface-container-high rounded-xl text-xs font-bold text-primary transition-colors flex items-center gap-1">
+                  استكشاف دفتر المبيعات
+                  <span class="material-symbols-outlined text-sm">arrow_back</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW 2: EMPLOYEES                          -->
+        <!-- ========================================== -->
+        <section id="view-employees" data-view-section class="hidden flex flex-col gap-6">
+          <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 bg-surface p-6 rounded-2xl border border-outline-variant shadow-sm">
+            <div>
+              <div class="flex items-center gap-3">
+                <h1 class="text-xl sm:text-2xl font-bold text-on-surface">سجل الكفاءات والموظفين</h1>
+                <span id="employeesCountBadge" class="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-xs font-bold">30 موظف</span>
+              </div>
+              <p class="text-xs sm:text-sm text-on-surface-variant mt-1">إدارة بيانات فريق العمل، متابعة تقييمات الأداء، والرواتب وتفاصيل الاتصال.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="window.openAddEmployeeModal()" class="flex items-center gap-1.5 px-4 py-2.5 bg-primary text-white rounded-xl text-xs font-bold shadow-sm hover:bg-primary-container transition-all">
+                <span class="material-symbols-outlined text-base">person_add</span>
+                <span>إضافة موظف جديد</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filters & Search Toolbar -->
+          <div class="bg-surface p-4 rounded-2xl border border-outline-variant shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+            <div class="relative flex-1">
+              <span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant text-sm">search</span>
+              <input 
+                id="empSearchInput"
+                type="text" 
+                placeholder="ابحث بالاسم، المسمى الوظيفي، أو البريد الإلكتروني..." 
+                class="w-full bg-surface-container-low border border-outline-variant/60 rounded-xl py-2 pr-9 pl-4 text-xs text-on-surface focus:outline-none focus:border-primary transition-all"
+              />
+            </div>
+
+            <div class="flex items-center gap-2 flex-wrap">
+              <select id="empDeptFilter" class="bg-surface-container-low border border-outline-variant/60 rounded-xl py-2 px-3 text-xs text-on-surface focus:outline-none focus:border-primary">
+                <option value="all">جميع الأقسام</option>
+              </select>
+
+              <select id="empStatusFilter" class="bg-surface-container-low border border-outline-variant/60 rounded-xl py-2 px-3 text-xs text-on-surface focus:outline-none focus:border-primary">
+                <option value="all">جميع الحالات</option>
+                <option value="نشط">نشط</option>
+                <option value="إجازة">إجازة</option>
+                <option value="تدريب">تدريب</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Employees Table Card -->
+          <div class="bg-surface border border-outline-variant rounded-2xl overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant text-xs font-bold text-on-surface-variant">
+                  <tr>
+                    <th class="py-3.5 px-4">الموظف</th>
+                    <th class="py-3.5 px-4">المسمى الوظيفي</th>
+                    <th class="py-3.5 px-4">القسم</th>
+                    <th class="py-3.5 px-4">تقييم الأداء</th>
+                    <th class="py-3.5 px-4 text-left">الراتب الشهري</th>
+                    <th class="py-3.5 px-4">الحالة</th>
+                    <th class="py-3.5 px-4">تاريخ الانضمام</th>
+                  </tr>
+                </thead>
+                <tbody id="employeesTableBody" class="divide-y divide-outline-variant/50">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW 3: DEPARTMENTS                        -->
+        <!-- ========================================== -->
+        <section id="view-departments" data-view-section class="hidden flex flex-col gap-6">
+          <div class="bg-surface p-6 rounded-2xl border border-outline-variant shadow-sm">
+            <h1 class="text-xl sm:text-2xl font-bold text-on-surface">هيكل الأقسام والموازنات التشغيلية</h1>
+            <p class="text-xs sm:text-sm text-on-surface-variant mt-1">توزيع القوى العاملة، مدراء الأقسام، والمساهمة المالية في دخل الشركة.</p>
+          </div>
+
+          <div id="departmentsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW 4: SALES & REVENUE                    -->
+        <!-- ========================================== -->
+        <section id="view-sales" data-view-section class="hidden flex flex-col gap-6">
+          <div class="bg-surface p-6 rounded-2xl border border-outline-variant shadow-sm flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+            <div>
+              <h1 class="text-xl sm:text-2xl font-bold text-on-surface">سجل المبيعات والإيرادات المالية</h1>
+              <p class="text-xs sm:text-sm text-on-surface-variant mt-1">تحليل حركة المبيعات الشهرية، صافي الأرباح، ونسب النمو السنوية.</p>
+            </div>
+            <button onclick="window.exportDataJSON()" class="px-4 py-2 bg-surface-container hover:bg-surface-container-high rounded-xl text-xs font-bold text-primary flex items-center gap-1.5 transition-colors">
+              <span class="material-symbols-outlined text-sm">download</span>
+              <span>تصدير تقرير المبيعات</span>
+            </button>
+          </div>
+
+          <!-- Sales Overview KPIs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-surface p-5 rounded-2xl border border-outline-variant shadow-sm">
+              <span class="text-xs text-on-surface-variant block">إجمالي الإيرادات السنوية</span>
+              <span id="sales-annual-revenue" class="text-2xl font-extrabold text-on-surface block mt-1">5,480,000 ر.س</span>
+              <span class="text-[11px] text-emerald-600 font-semibold block mt-1">تحقيق 91.3% من المستهدف</span>
+            </div>
+            <div class="bg-surface p-5 rounded-2xl border border-outline-variant shadow-sm">
+              <span class="text-xs text-on-surface-variant block">صافي الأرباح التراكمية</span>
+              <span id="sales-annual-profit" class="text-2xl font-extrabold text-emerald-600 block mt-1">2,760,000 ر.س</span>
+              <span class="text-[11px] text-on-surface-variant block mt-1">بعد استقطاع كافة المصروفات</span>
+            </div>
+            <div class="bg-surface p-5 rounded-2xl border border-outline-variant shadow-sm">
+              <span class="text-xs text-on-surface-variant block">أعلى شهر مبيعات</span>
+              <span id="sales-best-month" class="text-xl font-bold text-primary block mt-1">ديسمبر (580,000 ر.س)</span>
+              <span class="text-[11px] text-on-surface-variant block mt-1">60 صفقة مكتملة</span>
+            </div>
+            <div class="bg-surface p-5 rounded-2xl border border-outline-variant shadow-sm">
+              <span class="text-xs text-on-surface-variant block">متوسط هامش الربح</span>
+              <span id="sales-profit-margin" class="text-2xl font-extrabold text-on-surface block mt-1">50.4%</span>
+              <span class="text-[11px] text-emerald-600 font-semibold block mt-1">معدل ممتاز ومستقر</span>
+            </div>
+          </div>
+
+          <!-- Sales Big Chart -->
+          <div class="bg-surface border border-outline-variant rounded-2xl p-6 shadow-sm">
+            <h3 class="text-base font-bold text-on-surface mb-2">الرسم البياني لتطور الإيرادات والمصروفات على مدار 12 شهراً</h3>
+            <div class="w-full bg-surface-container-low rounded-xl p-4 relative overflow-hidden">
+              <svg id="sales-full-chart-svg" class="w-full h-72"></svg>
+            </div>
+          </div>
+
+          <!-- 12 Months Ledger Table -->
+          <div class="bg-surface border border-outline-variant rounded-2xl overflow-hidden shadow-sm">
+            <div class="p-4 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+              <h3 class="font-bold text-sm text-on-surface">جدول البيانات المالية التفصيلي (12 شهراً)</h3>
+              <span class="text-xs text-on-surface-variant">العملة: ريال سعودي (SAR)</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead class="bg-surface-container text-xs font-bold text-on-surface-variant">
+                  <tr>
+                    <th class="py-3 px-4">الشهر</th>
+                    <th class="py-3 px-4">الإيرادات المحققة</th>
+                    <th class="py-3 px-4">المصروفات</th>
+                    <th class="py-3 px-4">صافي الربح</th>
+                    <th class="py-3 px-4">المستهدف</th>
+                    <th class="py-3 px-4 text-left">معدل النمو</th>
+                    <th class="py-3 px-4 text-center">عدد الصفقات</th>
+                  </tr>
+                </thead>
+                <tbody id="salesTableBody" class="divide-y divide-outline-variant/40">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW 5: INSIGHTS                           -->
+        <!-- ========================================== -->
+        <section id="view-insights" data-view-section class="hidden flex flex-col gap-6">
+          <div class="bg-surface p-6 rounded-2xl border border-outline-variant shadow-sm">
+            <h1 class="text-xl sm:text-2xl font-bold text-on-surface">الرؤى والتحليلات المؤسسية الذكية</h1>
+            <p class="text-xs sm:text-sm text-on-surface-variant mt-1">استنتاجات تلقائية مستخلصة من واقع بيانات المبيعات، أداء الأقسام، والكفاءات الوظيفية.</p>
+          </div>
+
+          <div id="insightsCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW 6: DATA MANAGEMENT                   -->
+        <!-- ========================================== -->
+        <section id="view-data-management" data-view-section class="hidden flex flex-col gap-6">
+          <div class="bg-surface p-6 rounded-2xl border border-outline-variant shadow-sm flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+            <div>
+              <h1 class="text-xl sm:text-2xl font-bold text-on-surface">إدارة مجموعات البيانات والملفات</h1>
+              <p class="text-xs sm:text-sm text-on-surface-variant mt-1">استعراض الجداول الخام، تعديل السجلات محلياً، ومحاكاة استيراد الملفات (CSV / JSON / Excel).</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="window.exportDataJSON()" class="px-4 py-2 bg-primary text-white rounded-xl text-xs font-bold hover:bg-primary-container transition-colors flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm">download</span>
+                <span>تصدير الكل (JSON)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dataset Catalogue Cards -->
+          <div id="datasetsCatalogueGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- File Upload Simulation Area -->
+          <div class="bg-surface border-2 border-dashed border-outline-variant hover:border-primary rounded-2xl p-8 text-center transition-colors cursor-pointer" id="dataDropArea" onclick="document.getElementById('dataFileInput').click()">
+            <input type="file" id="dataFileInput" class="hidden" accept=".csv,.json,.xlsx" />
+            <div class="flex flex-col items-center justify-center gap-2">
+              <div class="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-2xl">cloud_upload</span>
+              </div>
+              <p class="font-bold text-sm text-on-surface">اسحب وأفلت ملفات البيانات هنا أو اضغط للاختيار</p>
+              <p class="text-xs text-on-surface-variant">يدعم صيغ CSV, JSON, Excel (ميزة تجريبية للمحاكاة الفورية)</p>
+            </div>
+          </div>
+
+          <!-- Raw Data Table Explorer -->
+          <div class="bg-surface border border-outline-variant rounded-2xl overflow-hidden shadow-sm">
+            <div class="p-4 border-b border-outline-variant bg-surface-container-low flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-sm text-on-surface">مستكشف البيانات المباشرة:</span>
+                <button data-datamgmt-tab="employees" onclick="window.switchDataTab('employees')" class="px-3 py-1 rounded-lg text-xs font-bold bg-primary text-white transition-colors">الموظفون</button>
+                <button data-datamgmt-tab="sales" onclick="window.switchDataTab('sales')" class="px-3 py-1 rounded-lg text-xs font-bold bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors">المبيعات</button>
+                <button data-datamgmt-tab="departments" onclick="window.switchDataTab('departments')" class="px-3 py-1 rounded-lg text-xs font-bold bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors">الأقسام</button>
+              </div>
+              <button onclick="window.resetDemoData()" class="text-xs text-rose-600 font-bold hover:underline">إعادة ضبط البيانات للافتراضي</button>
+            </div>
+
+            <div class="overflow-x-auto max-h-96">
+              <table class="w-full text-right border-collapse">
+                <thead class="bg-surface-container text-xs font-bold text-on-surface sticky top-0">
+                  <tr id="rawDataTableHeader">
+                    <!-- Populated by JS -->
+                  </tr>
+                </thead>
+                <tbody id="rawDataBody" class="divide-y divide-outline-variant/40">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW 7: ASK DATA (AI QUERY VIEW)           -->
+        <!-- ========================================== -->
+        <section id="view-ask-data" data-view-section class="hidden flex flex-col gap-4 max-w-4xl mx-auto w-full">
+          <div class="bg-surface p-6 rounded-2xl border border-outline-variant shadow-sm flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-primary text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-2xl">smart_toy</span>
+            </div>
+            <div>
+              <h1 class="text-xl sm:text-2xl font-bold text-on-surface">اسأل بياناتك (CompanyLens AI)</h1>
+              <p class="text-xs sm:text-sm text-on-surface-variant mt-0.5">مساعد استعلام ذكي يجيب فورياً على أسئلتك حول أداء الشركة، الموظفين، والمالية.</p>
+            </div>
+          </div>
+
+          <!-- Suggested Query Pills -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
+            <span class="text-on-surface-variant font-bold flex-shrink-0">أسئلة مقترحة:</span>
+            <button onclick="window.sendAskQuery('ما هو القسم الأعلى أداءً؟')" class="flex-shrink-0 px-3 py-1.5 rounded-full bg-surface border border-outline-variant hover:border-primary text-on-surface text-xs font-medium transition-colors">
+              ما هو القسم الأعلى أداءً؟
+            </button>
+            <button onclick="window.sendAskQuery('ما هو أفضل شهر مبيعات؟')" class="flex-shrink-0 px-3 py-1.5 rounded-full bg-surface border border-outline-variant hover:border-primary text-on-surface text-xs font-medium transition-colors">
+              أفضل شهر مبيعات؟
+            </button>
+            <button onclick="window.sendAskQuery('كم عدد موظفي تقنية المعلومات؟')" class="flex-shrink-0 px-3 py-1.5 rounded-full bg-surface border border-outline-variant hover:border-primary text-on-surface text-xs font-medium transition-colors">
+              موظفو تقنية المعلومات؟
+            </button>
+            <button onclick="window.sendAskQuery('ما هو إجمالي الإيرادات السنوية؟')" class="flex-shrink-0 px-3 py-1.5 rounded-full bg-surface border border-outline-variant hover:border-primary text-on-surface text-xs font-medium transition-colors">
+              إجمالي الإيرادات السنوية؟
+            </button>
+            <button onclick="window.sendAskQuery('من هو الموظف الأكثر تميزاً؟')" class="flex-shrink-0 px-3 py-1.5 rounded-full bg-surface border border-outline-variant hover:border-primary text-on-surface text-xs font-medium transition-colors">
+              الموظف الأكثر تميزاً؟
+            </button>
+          </div>
+
+          <!-- Chat Messages Container -->
+          <div id="chatMessagesContainer" class="bg-surface border border-outline-variant rounded-2xl p-4 sm:p-6 min-h-[420px] max-h-[560px] overflow-y-auto shadow-sm flex flex-col">
+            <!-- Messages populated by JS -->
+          </div>
+
+          <!-- Chat Input Form -->
+          <form id="askChatForm" class="flex items-center gap-2 bg-surface p-2.5 rounded-2xl border border-outline-variant shadow-md">
+            <input 
+              id="askChatInput"
+              type="text" 
+              placeholder="اكتب سؤالك هنا (مثال: ما هو القسم الأفضل أداءً؟ أو كم عدد موظفي المبيعات؟)..." 
+              class="flex-1 bg-transparent border-none py-2 px-3 text-sm text-on-surface focus:ring-0 focus:outline-none placeholder:text-gray-400"
+              autocomplete="off"
+            />
+            <button type="submit" class="w-10 h-10 rounded-xl bg-primary text-white hover:bg-primary-container flex items-center justify-center transition-transform active:scale-95 flex-shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-xl">send</span>
+            </button>
+          </form>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 md:hidden bg-surface border-t border-outline-variant shadow-lg">
+    <a href="#/dashboard" data-mobile-nav="dashboard" class="flex flex-col items-center text-xs text-on-surface-variant py-1 px-2">
+      <span class="material-symbols-outlined text-xl">dashboard</span>
+      <span class="text-[10px] mt-0.5">الرئيسية</span>
+    </a>
+    <a href="#/employees" data-mobile-nav="employees" class="flex flex-col items-center text-xs text-on-surface-variant py-1 px-2">
+      <span class="material-symbols-outlined text-xl">badge</span>
+      <span class="text-[10px] mt-0.5">الموظفون</span>
+    </a>
+    <a href="#/departments" data-mobile-nav="departments" class="flex flex-col items-center text-xs text-on-surface-variant py-1 px-2">
+      <span class="material-symbols-outlined text-xl">domain</span>
+      <span class="text-[10px] mt-0.5">الأقسام</span>
+    </a>
+    <a href="#/sales" data-mobile-nav="sales" class="flex flex-col items-center text-xs text-on-surface-variant py-1 px-2">
+      <span class="material-symbols-outlined text-xl">payments</span>
+      <span class="text-[10px] mt-0.5">المبيعات</span>
+    </a>
+    <a href="#/ask-data" data-mobile-nav="ask-data" class="flex flex-col items-center text-xs text-on-surface-variant py-1 px-2">
+      <span class="material-symbols-outlined text-xl">smart_toy</span>
+      <span class="text-[10px] mt-0.5">اسأل AI</span>
+    </a>
+  </nav>
+
+  <!-- ========================================== -->
+  <!-- MODAL: EMPLOYEE DETAIL                     -->
+  <!-- ========================================== -->
+  <div id="employeeDetailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-surface rounded-2xl border border-outline-variant max-w-lg w-full p-6 shadow-2xl flex flex-col gap-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between">
+        <div class="flex items-center gap-4">
+          <img id="modalEmpAvatar" src="" class="w-14 h-14 rounded-full object-cover border-2 border-primary/20" />
+          <div>
+            <h3 id="modalEmpName" class="font-bold text-lg text-on-surface">اسم الموظف</h3>
+            <p id="modalEmpRole" class="text-xs text-on-surface-variant">المسمى الوظيفي</p>
+            <span id="modalEmpDept" class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary mt-1">القسم</span>
+          </div>
+        </div>
+        <button onclick="window.closeEmployeeModal()" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 p-4 bg-surface-container-low rounded-xl text-xs">
+        <div>
+          <span class="text-on-surface-variant block text-[11px]">البريد الإلكتروني:</span>
+          <span id="modalEmpEmail" class="font-bold text-on-surface block mt-0.5 dir-ltr text-right">email@companylens.sa</span>
+        </div>
+        <div>
+          <span class="text-on-surface-variant block text-[11px]">رقم الهاتف:</span>
+          <span id="modalEmpPhone" class="font-bold text-on-surface block mt-0.5 dir-ltr text-right">+966 50 000 0000</span>
+        </div>
+        <div>
+          <span class="text-on-surface-variant block text-[11px]">الراتب الشهري:</span>
+          <span id="modalEmpSalary" class="font-bold text-primary block mt-0.5">25,000 ر.س</span>
+        </div>
+        <div>
+          <span class="text-on-surface-variant block text-[11px]">تقييم الأداء:</span>
+          <span id="modalEmpScore" class="font-bold text-emerald-600 block mt-0.5">95/100</span>
+        </div>
+        <div>
+          <span class="text-on-surface-variant block text-[11px]">حالة العمل:</span>
+          <span id="modalEmpStatus" class="font-bold text-on-surface block mt-0.5">نشط</span>
+        </div>
+        <div>
+          <span class="text-on-surface-variant block text-[11px]">نسبة الحضور:</span>
+          <span id="modalEmpAttendance" class="font-bold text-on-surface block mt-0.5">98.5%</span>
+        </div>
+      </div>
+
+      <div>
+        <span class="text-xs font-bold text-on-surface block mb-1.5">المهارات والتخصصات:</span>
+        <div id="modalEmpSkills" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div>
+        <span class="text-xs font-bold text-on-surface block mb-1">ملاحظات وتقييم الإدارة:</span>
+        <p id="modalEmpNotes" class="text-xs text-on-surface-variant leading-relaxed p-3 bg-surface-container-lowest rounded-lg border border-outline-variant/60">
+          الملاحظات...
+        </p>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t border-outline-variant/50">
+        <button onclick="window.closeEmployeeModal()" class="px-4 py-2 rounded-xl bg-surface-container text-xs font-bold hover:bg-surface-container-high transition-colors">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: ADD EMPLOYEE                        -->
+  <!-- ========================================== -->
+  <div id="addEmployeeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-surface rounded-2xl border border-outline-variant max-w-lg w-full p-6 shadow-2xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-outline-variant/60 pb-3">
+        <h3 class="font-bold text-base text-on-surface">إضافة موظف جديد للمنظومة</h3>
+        <button onclick="window.closeAddEmployeeModal()" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+
+      <form id="addEmployeeForm" class="flex flex-col gap-3 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold text-on-surface block mb-1">الاسم الكامل *</label>
+            <input name="name" required placeholder="مثال: خالد المنصور" class="w-full bg-surface-container-low border border-outline-variant rounded-xl p-2 text-xs text-on-surface focus:outline-none focus:border-primary" />
+          </div>
+          <div>
+            <label class="font-bold text-on-surface block mb-1">المسمى الوظيفي *</label>
+            <input name="role" required placeholder="مثال: مطور برمجيات أول" class="w-full bg-surface-container-low border border-outline-variant rounded-xl p-2 text-xs text-on-surface focus:outline-none focus:border-primary" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold text-on-surface block mb-1">القسم *</label>
+            <select name="department" required class="w-full bg-surface-container-low border border-outline-variant rounded-xl p-2 text-xs text-on-surface focus:outline-none focus:border-primary">
+              <option value="sales">المبيعات</option>
+              <option value="it">تقنية المعلومات</option>
+              <option value="marketing">التسويق والنمو</option>
+              <option value="finance">المالية والمحاسبة</option>
+              <option value="hr">الموارد البشرية</option>
+              <option value="operations">العمليات واللوجستيات</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-bold text-on-surface block mb-1">الحالة الوظيفية</label>
+            <select name="status" class="w-full bg-surface-container-low border border-outline-variant rounded-xl p-2 text-xs text-on-surface focus:outline-none focus:border-primary">
+              <option value="نشط">نشط</option>
+              <option value="إجازة">إجازة</option>
+              <option value="تدريب">تدريب</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold text-on-surface block mb-1">الراتب الشهري (ر.س) *</label>
+            <input name="salary" type="number" required placeholder="18000" class="w-full bg-surface-container-low border border-outline-variant rounded-xl p-2 text-xs text-on-surface focus:outline-none focus:border-primary" />
+          </div>
+          <div>
+            <label class="font-bold text-on-surface block mb-1">درجة تقييم الأداء (0-100) *</label>
+            <input name="performanceScore" type="number" min="50" max="100" required placeholder="90" class="w-full bg-surface-container-low border border-outline-variant rounded-xl p-2 text-xs text-on-surface focus:outline-none focus:border-primary" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold text-on-surface block mb-1">البريد الإلكتروني</label>
+            <input name="email" type="email" placeholder="name@companylens.sa" class="w-full bg-surface-container-low border border-outline-variant rounded-xl p-2 text-xs text-on-surface focus:outline-none focus:border-primary dir-ltr text-right" />
+          </div>
+          <div>
+            <label class="font-bold text-on-surface block mb-1">رقم الهاتف</label>
+            <input name="phone" placeholder="+966 50 000 0000" class="w-full bg-surface-container-low border border-outline-variant rounded-xl p-2 text-xs text-on-surface focus:outline-none focus:border-primary dir-ltr text-right" />
+          </div>
+        </div>
+
+        <div>
+          <label class="font-bold text-on-surface block mb-1">المهارات (مفصولة بفواصل)</label>
+          <input name="skills" placeholder="مثال: تحليل البيانات, التخطيط المالي, القيادة" class="w-full bg-surface-container-low border border-outline-variant rounded-xl p-2 text-xs text-on-surface focus:outline-none focus:border-primary" />
+        </div>
+
+        <div>
+          <label class="font-bold text-on-surface block mb-1">ملاحظات إضافية</label>
+          <textarea name="notes" rows="2" placeholder="ملاحظات حول الموظف أو أهدافه..." class="w-full bg-surface-container-low border border-outline-variant rounded-xl p-2 text-xs text-on-surface focus:outline-none focus:border-primary"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-outline-variant/60">
+          <button type="button" onclick="window.closeAddEmployeeModal()" class="px-4 py-2 rounded-xl bg-surface-container text-xs font-bold hover:bg-surface-container-high transition-colors">
+            إلغاء
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary-container transition-colors shadow-sm">
+            حفظ الموظف
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: DEPARTMENT DETAIL                   -->
+  <!-- ========================================== -->
+  <div id="deptDetailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-surface rounded-2xl border border-outline-variant max-w-lg w-full p-6 shadow-2xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-outline-variant/60 pb-3">
+        <div>
+          <h3 id="modalDeptTitle" class="font-bold text-lg text-on-surface">قسم المبيعات</h3>
+          <p class="text-xs text-on-surface-variant">المدير: <span id="modalDeptManager" class="font-bold text-on-surface">أحمد الحربي</span></p>
+        </div>
+        <button onclick="window.closeDeptDetailModal()" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant">
+          <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 p-3 bg-surface-container-low rounded-xl text-xs">
+        <div>
+          <span class="text-on-surface-variant block text-[11px]">حجم الفريق:</span>
+          <span id="modalDeptHeadcount" class="font-bold text-on-surface">8 موظفين</span>
+        </div>
+        <div>
+          <span class="text-on-surface-variant block text-[11px]">متوسط الأداء:</span>
+          <span id="modalDeptScore" class="font-bold text-primary">92.4%</span>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-xs text-on-surface mb-2">أعضاء الفريق في هذا القسم:</h4>
+        <div id="modalDeptEmployeesList" class="flex flex-col gap-2 max-h-64 overflow-y-auto">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2 border-t border-outline-variant/60">
+        <button onclick="window.closeDeptDetailModal()" class="px-4 py-2 rounded-xl bg-surface-container text-xs font-bold hover:bg-surface-container-high transition-colors">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ask-data-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
